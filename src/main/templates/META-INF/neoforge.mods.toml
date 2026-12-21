@@ -1,0 +1,34 @@
+# The mod's metadata. Gradle fills in the placeholders from gradle.properties
+# (generateModMetadata in build.gradle). Spec: https://docs.neoforged.net/docs/gettingstarted/modfiles
+
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/CuddlesPrime/Liquid-Milk-Mod/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://modrinth.com/project/A43QxcmP"
+authors="CuddlesPrime"
+description='''
+Makes milk a real, placeable fluid. Pour it from a bucket like water, or let modded pipes and pumps spill it into the world.
+'''
+
+[[mixins]]
+config="${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

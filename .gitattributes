@@ -1,0 +1,5 @@
+# Keep every text file LF, whatever core.autocrlf is set to
+* text=auto eol=lf
+# Windows needs CRLF in batch files (gradlew.bat)
+*.bat text eol=crlf
+*.jar binary
