@@ -21,9 +21,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 /**
- * Right-clicking a block with a milk bucket pours the milk out like a water bucket; right-clicking with nothing in
- * reach, or where the milk can't go, still drinks it. Hooked into use() rather than a right-click event so blocks
- * that take milk buckets (modded basins and tanks, cauldrons) still get them first.
+ * Mixin to hook into the use() method so blocks that use a milk bucket get them first before this mod tries to place it
  */
 @Mixin(MilkBucketItem.class)
 public abstract class MilkBucketItemMixin extends Item {
@@ -37,9 +35,11 @@ public abstract class MilkBucketItemMixin extends Item {
         if (!stack.is(Items.MILK_BUCKET)) {
             return;
         }
+
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
         if (hit.getType() == HitResult.Type.BLOCK) {
             InteractionResultHolder<ItemStack> result = MilkFluidBlock.placeFromBucket(level, player, hand, stack, hit);
+
             if (result.getResult() != InteractionResult.PASS) {
                 cir.setReturnValue(result);
             }

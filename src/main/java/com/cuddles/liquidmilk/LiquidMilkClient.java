@@ -8,7 +8,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/** Draws milk in the world the way water is drawn. */
 @EventBusSubscriber(modid = LiquidMilk.MOD_ID, value = Dist.CLIENT)
 public final class LiquidMilkClient {
     private LiquidMilkClient() {

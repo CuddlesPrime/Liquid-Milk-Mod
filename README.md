@@ -37,15 +37,13 @@
 
 Makes milk a real, placeable fluid. Pour it from a bucket like water, or let modded pipes and pumps spill it into the world.
 
-A NeoForge mod for Minecraft 1.21.1 (mod ID `liquidmilk`).
+A NeoForge mod for Minecraft 1.21.1
 
-NeoForge already has a milk fluid that other mods can pipe, pump and store in tanks, but it has no block, so it can't exist in the world. Liquid Milk gives it one:
+NeoForge already has a milk fluid that other mods can pipe, pump and store in tanks, but it has no block, so it can't exist in the world. [Liquid Milk](https://modrinth.com/mod/liquid-milk) fixes this by giving the NeoForge milk a placeable block in the world.
 
-- **Milk buckets pour.** Right-clicking a block with a milk bucket places milk like a water bucket does. Right-clicking with nothing in reach, or where the milk can't go, still drinks it, and blocks that take milk buckets (cauldrons, modded basins and tanks) still get them first.
-- **Pipes spill it.** Open-ended pipes from mods such as Create pour milk out into the world instead of stopping.
-- **It flows like water** and is just milk: swimming in it does nothing.
+Unlike other mods with similar functionality, this mod does not create it's own liquid and instead relies on NeoForge's own liquid. This allows mods like [Create](https://modrinth.com/mod/create) to be completly compatible by default and place milk in the world the same as they would any other liquid.
 
-NeoForge is the only requirement. The mod is needed on both the server and the client.
+Alongside mod compatibilies, this mod allows the player to now place milk in the world with a bucket. The bucket is still drinkable if not looking at placeable block.
 
 ### Built With
 
@@ -72,8 +70,6 @@ The mod jar is written to `build/libs/liquidmilk-<version>.jar`.
 ./gradlew runClient   # a Minecraft client with the mod loaded
 ./gradlew runServer   # a dedicated server (run/ holds its world and eula.txt)
 ```
-
-Versions (Minecraft, NeoForge, Parchment) and the mod's ID, name and version are in `gradle.properties`. The mod's metadata is generated from `src/main/templates/META-INF/neoforge.mods.toml`.
 
 
 ## License

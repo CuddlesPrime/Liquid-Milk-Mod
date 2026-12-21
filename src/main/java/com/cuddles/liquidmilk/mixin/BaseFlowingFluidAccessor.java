@@ -10,8 +10,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 
 /**
- * Lets {@link com.cuddles.liquidmilk.MilkFluidBlock} give NeoForge's milk fluid a block after NeoForge has already
- * built it without one.
+ * Mixin to give NeoForge's milk a block
  */
 @Mixin(BaseFlowingFluid.class)
 public interface BaseFlowingFluidAccessor {
